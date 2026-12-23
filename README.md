@@ -1,0 +1,59 @@
+# Things of Interest
+
+Things of Interest counts and tells apart anything visible in live public camera feeds: vehicles, pedestrians, cyclists, animals, objects and buildings. Each kind is counted separately, each moving object is counted once, and every published count comes with its measured error against hand counts.
+
+No counting system is error free. Objects hide behind each other, cameras pan and switch views, and detectors miss things at night and in rain. This project is built around measuring those errors honestly and keeping them small, not around claiming they are zero.
+
+## Status
+
+| Part | State |
+| --- | --- |
+| Counting engine: tracking, line, zone and stationary object counts, camera motion compensation, scene cut detection | Built, 14 automated tests passing on synthetic scenes with known true counts |
+| Detectors: a fast detector for common classes and an open vocabulary detector for anything described in words | Next |
+| Public camera feeds, after checking each one's terms of use | Next |
+| Hand counted test set across day, night, rain and snow | Next |
+| Live dashboard | Later |
+
+## How it works
+
+1. **Detect.** A detector finds objects in each frame and names their class. The engine accepts boxes from any detector.
+2. **Track.** A ByteTrack style tracker follows each object across frames under one ID. Confident detections are matched first; low confidence detections only keep existing tracks alive, so an object that is briefly blurred or half hidden keeps its ID. A track that goes unseen is held for a while and recovers its old ID if the object reappears where it was expected, so it is not counted twice. A track never changes class.
+3. **Follow the camera.** Feature points matched between frames measure how the camera itself moved. The counting lines, zones and track predictions move with it, so a pan or tilt does not drag a line off the road it was drawn on.
+4. **Notice cuts.** When the feed switches views, tracking starts fresh and old IDs are never reused.
+5. **Count.** Three counters, because things behave differently:
+   - **Lines** count each moving object once when it crosses, with its direction.
+   - **Zones** count each moving object once when it enters an area.
+   - **Inventory** counts stationary things, such as buildings or parked cars, by remembering each one's position and treating it as present when it is seen in at least 30% of recent frames.
+
+## What the tests check
+
+Each test builds a scene where the true count is known exactly:
+
+- Five objects of three classes crossing a line give exactly 2 cars, 2 people and 1 dog.
+- Objects that vanish for 6 frames at the line, or drop to low confidence for 7 frames, keep one ID and are counted once.
+- Eight animals side by side, 4 pixels apart, are counted as eight.
+- A person and a bicycle overlapping almost completely are counted as one of each.
+- With the camera tilting 160 pixels, a parked car slides across a fixed line. With camera compensation on it is not counted; with it off it is wrongly counted. That control shows the compensation is doing the work.
+- A scene cut is found at the exact frame, and no ID from the old view is reused.
+- Five buildings with 20% of detections missed, an 8 frame occlusion and random one frame false alarms are counted as five in 200 of 200 random trials.
+
+Run them with:
+
+```sh
+pip install -e ".[dev]"
+pytest
+```
+
+## Privacy
+
+Things of Interest counts and classifies. It does not recognize faces, read license plates or follow any person across cameras. See [docs/PRIVACY.md](docs/PRIVACY.md).
+
+## Validation
+
+How accuracy will be measured, and the rules fixed before any results are seen, are in [docs/VALIDATION.md](docs/VALIDATION.md).
+
+## License
+
+Apache License 2.0. See [LICENSE](LICENSE).
+
+Copyright 2026 Sampson Boateng.
