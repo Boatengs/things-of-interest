@@ -8,15 +8,15 @@ No counting system is error free. Objects hide behind each other, cameras pan an
 
 | Part | State |
 | --- | --- |
-| Counting engine: tracking, line, zone and stationary object counts, camera motion compensation, scene cut detection | Built, 14 automated tests passing on synthetic scenes with known true counts |
-| Detectors: a fast detector for common classes and an open vocabulary detector for anything described in words | Next |
+| Counting engine: tracking, line, zone and stationary object counts, camera motion compensation, scene cut detection | Built, automated tests passing on synthetic scenes with known true counts |
+| Detectors: RT-DETR v2 for the 80 common COCO classes, and Grounding DINO tiny for anything named in a text prompt, both Apache 2.0 and run with ONNX Runtime on a CPU | Written, with pre and post processing tested; not yet run on the model weights |
 | Public camera feeds, after checking each one's terms of use | Next |
 | Hand counted test set across day, night, rain and snow | Next |
 | Live dashboard | Later |
 
 ## How it works
 
-1. **Detect.** A detector finds objects in each frame and names their class. The engine accepts boxes from any detector.
+1. **Detect.** A fast detector (RT-DETR v2) finds the 80 common classes on every frame, such as people, cars, buses, dogs and traffic lights. An open vocabulary detector (Grounding DINO tiny) finds anything named in words, such as "building" or "shopping cart", and can run on every few frames. Their results are merged so no object is counted twice. Each class belongs to a group (people, vehicles, animals, structures, street objects, other objects), so counts can be read per class or per group. The engine also accepts boxes from any other detector.
 2. **Track.** A ByteTrack style tracker follows each object across frames under one ID. Confident detections are matched first; low confidence detections only keep existing tracks alive, so an object that is briefly blurred or half hidden keeps its ID. A track that goes unseen is held for a while and recovers its old ID if the object reappears where it was expected, so it is not counted twice. A track never changes class.
 3. **Follow the camera.** Feature points matched between frames measure how the camera itself moved. The counting lines, zones and track predictions move with it, so a pan or tilt does not drag a line off the road it was drawn on.
 4. **Notice cuts.** When the feed switches views, tracking starts fresh and old IDs are never reused.
@@ -40,7 +40,8 @@ Each test builds a scene where the true count is known exactly:
 Run them with:
 
 ```sh
-pip install -e ".[dev]"
+pip install -e ".[dev]"          # counting engine and tests
+pip install -e ".[detect]"       # adds the two detectors
 pytest
 ```
 

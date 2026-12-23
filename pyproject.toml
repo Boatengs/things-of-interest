@@ -13,7 +13,8 @@ requires-python = ">=3.10"
 dependencies = ["numpy>=1.24", "opencv-python-headless>=4.8", "scipy>=1.10"]
 
 [project.optional-dependencies]
-dev = ["pytest>=8"]
+detect = ["onnxruntime>=1.17", "tokenizers>=0.20,<1", "huggingface_hub>=0.23"]
+dev = ["pytest>=8", "tokenizers>=0.20,<1"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
