@@ -44,6 +44,10 @@ def _download(repo: str, revision: str, filename: str) -> Path:
 def _session(model_path: Path, threads: int | None):
     import onnxruntime as ort
 
+    # ONNX Runtime can send usage telemetry to Microsoft. Turn it off: this
+    # project processes public camera frames and sends nothing anywhere.
+    if hasattr(ort, "disable_telemetry_events"):
+        ort.disable_telemetry_events()
     opts = ort.SessionOptions()
     if threads:
         opts.intra_op_num_threads = threads

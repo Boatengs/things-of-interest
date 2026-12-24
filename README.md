@@ -9,7 +9,8 @@ No counting system is error free. Objects hide behind each other, cameras pan an
 | Part | State |
 | --- | --- |
 | Counting engine: tracking, line, zone and stationary object counts, camera motion compensation, scene cut detection | Built, automated tests passing on synthetic scenes with known true counts |
-| Detectors: RT-DETR v2 for the 80 common COCO classes, and Grounding DINO tiny for anything named in a text prompt, both Apache 2.0 and run with ONNX Runtime on a CPU | Written, with pre and post processing tested; not yet run on the model weights |
+| Detectors: RT-DETR v2 for the 80 common COCO classes, and Grounding DINO tiny for anything named in a text prompt, both Apache 2.0 and run with ONNX Runtime on a CPU | Running. First measurement on 200 held out COCO photos: RT-DETR v2 counts objects at least 32 x 32 px with 17.4% absolute error (95% CI 14.1% to 21.1%) and a bias of −3.4%, at 467 ms per image on 2 CPU cores. See [docs/RESULTS_COCO.md](docs/RESULTS_COCO.md) |
+| Video runner: video files, stream URLs and image folders, with counts per class and per group | Built |
 | Public camera feeds, after checking each one's terms of use | Next |
 | Hand counted test set across day, night, rain and snow | Next |
 | Live dashboard | Later |
@@ -44,6 +45,16 @@ pip install -e ".[dev]"          # counting engine and tests
 pip install -e ".[detect]"       # adds the two detectors
 pytest
 ```
+
+## Running it
+
+```sh
+pip install -e ".[detect]"
+python -m things_of_interest.run street.mp4 --line 0,400,1280,400 \
+    --open-vocab "building,shopping cart" --static building --every 5
+```
+
+This counts everything crossing the line by class and group, counts buildings as stationary inventory, runs the open vocabulary detector every 5 frames, and writes `counts.json`.
 
 ## Privacy
 

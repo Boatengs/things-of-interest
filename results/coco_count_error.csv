@@ -1,0 +1,55 @@
+detector,objects,class,true objects,counted,bias %,abs error % of true,95% CI low,95% CI high,exact per image %
+RT-DETR v2,all sizes,bicycle,14,12,-14.3,28.6,9.1,40.0,55.6
+RT-DETR v2,all sizes,bus,33,30,-9.1,21.2,7.7,41.7,61.5
+RT-DETR v2,all sizes,car,81,63,-22.2,49.4,34.0,68.5,26.7
+RT-DETR v2,all sizes,dog,12,10,-16.7,16.7,0.0,37.5,80.0
+RT-DETR v2,all sizes,motorcycle,19,15,-21.1,21.1,5.3,44.4,60.0
+RT-DETR v2,all sizes,person,765,665,-13.1,24.1,19.2,29.5,58.7
+RT-DETR v2,all sizes,traffic light,37,24,-35.1,40.5,17.6,58.8,30.0
+RT-DETR v2,all sizes,truck,16,8,-50.0,62.5,36.4,87.5,30.8
+RT-DETR v2,all sizes,all classes,977,827,-15.4,27.2,22.7,32.3,53.8
+RT-DETR v2,objects >= 32x32 px,bicycle,9,10,11.1,11.1,0.0,28.6,87.5
+RT-DETR v2,objects >= 32x32 px,bus,30,27,-10.0,23.3,8.3,44.5,58.3
+RT-DETR v2,objects >= 32x32 px,car,40,42,5.0,35.0,16.7,59.1,56.5
+RT-DETR v2,objects >= 32x32 px,dog,12,10,-16.7,16.7,0.0,37.5,80.0
+RT-DETR v2,objects >= 32x32 px,motorcycle,17,15,-11.8,11.8,0.0,30.0,77.8
+RT-DETR v2,objects >= 32x32 px,person,537,529,-1.5,14.2,10.6,17.9,70.7
+RT-DETR v2,objects >= 32x32 px,traffic light,11,7,-36.4,36.4,12.5,100.0,33.3
+RT-DETR v2,objects >= 32x32 px,truck,15,8,-46.7,73.3,42.9,108.3,23.1
+RT-DETR v2,objects >= 32x32 px,all classes,671,648,-3.4,17.4,14.1,21.1,66.5
+Grounding DINO tiny (60 test images),all sizes,bicycle,2,0,-100.0,100.0,0.0,100.0,0.0
+Grounding DINO tiny (60 test images),all sizes,bus,16,0,-100.0,100.0,0.0,100.0,0.0
+Grounding DINO tiny (60 test images),all sizes,car,16,0,-100.0,100.0,100.0,100.0,0.0
+Grounding DINO tiny (60 test images),all sizes,dog,3,0,-100.0,100.0,0.0,100.0,0.0
+Grounding DINO tiny (60 test images),all sizes,motorcycle,8,0,-100.0,100.0,0.0,100.0,0.0
+Grounding DINO tiny (60 test images),all sizes,person,190,223,17.4,44.7,26.3,62.3,60.4
+Grounding DINO tiny (60 test images),all sizes,traffic light,9,0,-100.0,100.0,0.0,100.0,0.0
+Grounding DINO tiny (60 test images),all sizes,truck,5,0,-100.0,100.0,100.0,100.0,0.0
+Grounding DINO tiny (60 test images),all sizes,all classes,249,223,-10.4,57.8,42.0,70.9,41.0
+RT-DETR v2 (same 60 images),all sizes,bicycle,2,2,0.0,0.0,0.0,0.0,100.0
+RT-DETR v2 (same 60 images),all sizes,bus,16,15,-6.2,31.2,0.0,300.0,25.0
+RT-DETR v2 (same 60 images),all sizes,car,16,18,12.5,37.5,15.4,75.0,37.5
+RT-DETR v2 (same 60 images),all sizes,dog,3,2,-33.3,33.3,0.0,100.0,66.7
+RT-DETR v2 (same 60 images),all sizes,motorcycle,8,7,-12.5,12.5,0.0,25.0,50.0
+RT-DETR v2 (same 60 images),all sizes,person,190,157,-17.4,25.8,18.2,34.0,60.4
+RT-DETR v2 (same 60 images),all sizes,traffic light,9,8,-11.1,33.3,0.0,100.0,0.0
+RT-DETR v2 (same 60 images),all sizes,truck,5,3,-40.0,40.0,0.0,100.0,50.0
+RT-DETR v2 (same 60 images),all sizes,all classes,249,212,-14.9,26.9,20.8,33.3,54.4
+Grounding DINO tiny (60 test images),objects >= 32x32 px,bicycle,2,0,-100.0,100.0,0.0,100.0,0.0
+Grounding DINO tiny (60 test images),objects >= 32x32 px,bus,13,0,-100.0,100.0,0.0,100.0,0.0
+Grounding DINO tiny (60 test images),objects >= 32x32 px,car,7,0,-100.0,100.0,100.0,100.0,0.0
+Grounding DINO tiny (60 test images),objects >= 32x32 px,dog,3,0,-100.0,100.0,0.0,100.0,0.0
+Grounding DINO tiny (60 test images),objects >= 32x32 px,motorcycle,8,0,-100.0,100.0,0.0,100.0,0.0
+Grounding DINO tiny (60 test images),objects >= 32x32 px,person,119,139,16.8,25.2,10.0,47.5,69.6
+Grounding DINO tiny (60 test images),objects >= 32x32 px,traffic light,2,0,-100.0,100.0,0.0,100.0,0.0
+Grounding DINO tiny (60 test images),objects >= 32x32 px,truck,4,0,-100.0,100.0,0.0,100.0,0.0
+Grounding DINO tiny (60 test images),objects >= 32x32 px,all classes,158,139,-12.0,43.7,25.0,62.1,48.5
+RT-DETR v2 (same 60 images),objects >= 32x32 px,bicycle,2,2,0.0,0.0,0.0,0.0,100.0
+RT-DETR v2 (same 60 images),objects >= 32x32 px,bus,13,12,-7.7,38.5,0.0,300.0,0.0
+RT-DETR v2 (same 60 images),objects >= 32x32 px,car,7,9,28.6,28.6,0.0,100.0,83.3
+RT-DETR v2 (same 60 images),objects >= 32x32 px,dog,3,2,-33.3,33.3,0.0,100.0,66.7
+RT-DETR v2 (same 60 images),objects >= 32x32 px,motorcycle,8,7,-12.5,12.5,0.0,25.0,50.0
+RT-DETR v2 (same 60 images),objects >= 32x32 px,person,119,117,-1.7,15.1,8.9,22.1,71.7
+RT-DETR v2 (same 60 images),objects >= 32x32 px,traffic light,2,1,-50.0,50.0,0.0,100.0,50.0
+RT-DETR v2 (same 60 images),objects >= 32x32 px,truck,4,3,-25.0,75.0,0.0,225.0,25.0
+RT-DETR v2 (same 60 images),objects >= 32x32 px,all classes,158,153,-3.2,19.6,13.6,26.3,66.2
